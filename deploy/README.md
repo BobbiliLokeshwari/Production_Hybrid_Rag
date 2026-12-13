@@ -6,9 +6,9 @@ How it works: every push to `main` builds a Docker image (`.github/workflows/bui
 ## One-time VM setup
 
 ```bash
-# From your laptop (see the Azure AD SSH SOP)
+# From your laptop: sign in with your Azure account, pick the subscription that has the VM
 az login
-az account set --subscription "FDE_Training_Program"
+az account set --subscription "<your-subscription>"
 az ssh vm --ip <VM_IP>
 
 # On the VM: install Docker
