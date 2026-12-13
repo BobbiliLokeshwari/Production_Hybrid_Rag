@@ -1,0 +1,7 @@
+# HTTPS with an automatic Let's Encrypt certificate for $DOMAIN (e.g. 1-2-3-4.sslip.io).
+{$DOMAIN} {
+	encode gzip
+	reverse_proxy app:8000 {
+		flush_interval -1   # stream answers as they are written
+	}
+}

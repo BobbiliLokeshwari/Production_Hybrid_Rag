@@ -1,0 +1,30 @@
+name: build-image
+
+# On every push to main: build the Docker image and push it to GitHub's registry (ghcr.io).
+# Deploying it to the VM is a manual step for now (see deploy/README.md).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ghcr.io/bobbililokeshwari/production_hybrid_rag:main
+            ghcr.io/bobbililokeshwari/production_hybrid_rag:${{ github.sha }}

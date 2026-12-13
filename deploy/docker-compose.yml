@@ -1,0 +1,27 @@
+# Runs on the VM, from /opt/kb:   docker compose pull && docker compose up -d
+# Needs app.env next to this file (GEMINI_API_KEY, KB_LOGIN_USER, KB_LOGIN_PASSWORD, DOMAIN).
+services:
+  app:
+    image: ghcr.io/bobbililokeshwari/production_hybrid_rag:main
+    env_file: app.env
+    volumes:
+      - kb-data:/data
+    restart: unless-stopped
+    # No ports here: only Caddy can reach the app.
+
+  caddy:
+    image: caddy:2
+    env_file: app.env      # Caddy reads DOMAIN from it
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    depends_on:
+      - app
+    restart: unless-stopped
+
+volumes:
+  kb-data:
+  caddy-data:
